@@ -101,6 +101,28 @@ button.chip.off{opacity:.4}
 .foot{padding-top:0;color:var(--dim);font-size:13px}
 .foot p{max-width:80ch;margin:0}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.howbtn{margin-top:12px}
+.intro{position:fixed;inset:0;z-index:50;background:rgba(8,6,9,.86);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,3vh) 16px}
+.intro[hidden]{display:none}
+.ibox{width:100%;max-width:820px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ibox h2{font-size:clamp(28px,5vw,40px);margin-bottom:8px}
+.ibox .lede{font-size:17px;margin:0 0 20px;color:var(--ink)}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:10px;background:#141115;border:1px solid var(--line)}
+.steps .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:600 20px Oswald,sans-serif}
+.steps b{display:block;font-size:17px}
+.steps p{margin:2px 0 0;color:var(--dim);font-size:15px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.side-card{padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#141115}
+.side-card h3{margin:0 0 8px;font-size:20px;color:var(--ink)}
+.side-card.s h3{color:var(--fog)}
+.side-card.k h3{color:#ff6a70}
+.side-card ul{margin:0;padding-left:18px;font-size:15px}
+.side-card li{margin-bottom:4px}
+.good{color:var(--ok);font-weight:600}
+.badw{color:#ff8a8f;font-weight:600}
+.ifoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
+@media(max-width:600px){.sides{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.main,.lower{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.score{gap:18px}.score svg{display:none}.foe{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 @media(prefers-reduced-motion:no-preference){.msg{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
@@ -108,13 +130,39 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead">Tes personnages ne vivent qu'une fois. Tiens le plus de parties possible.</p><div class="sync" id="sync">Chargement de la sauvegarde…</div></div>
+  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead">Tes personnages ne vivent qu'une fois. Tiens le plus de parties possible.</p><div class="sync" id="sync">Chargement de la sauvegarde…</div><button class="howbtn" id="how" type="button">Comment jouer ?</button></div>
   <div class="score">
     <svg viewBox="0 0 54 110" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M27 0v40" stroke="#5b5359" stroke-width="4" stroke-dasharray="7 4"/><path d="M27 40v26c0 14-18 16-18 30 0 8 8 12 16 8" stroke="#ece5d8" stroke-width="5"/><path d="M27 66c0 10 10 12 10 22" stroke="#d2232b" stroke-width="3"/></g></svg>
     <div><div class="big" id="count">0</div><div class="lab">parties dans ce défi</div></div>
     <div><div class="rec" id="best">0</div><div class="lab">record</div></div>
   </div>
 </div></header>
+
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
+  <div class="ibox">
+    <h2 id="introT">Bienvenue dans le Nuzlocke DBD</h2>
+    <p class="lede">Un défi pour Dead by Daylight : <b>chaque personnage n'a qu'une vie</b>. Gagne pour recruter de nouveaux personnages, perds et ils partent au cimetière. Ton score, c'est le nombre de parties que tu tiens avant de ne plus avoir personne.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Coche les personnages que tu possèdes</b><p>Dans la section « Personnages possédés », plus bas. Ceux que tu n'as pas ne seront jamais tirés ni capturés.</p></div></li>
+      <li><span class="num">2</span><div><b>Choisis tes starters</b><p>L'app tire 3 survivants et 3 tueurs au hasard. Tu en gardes 1 de chaque : ce sont tes seuls personnages au départ.</p></div></li>
+      <li><span class="num">3</span><div><b>Joue une partie dans DBD</b><p>Avec un personnage encore en vie, en Survivant ou en Tueur. Seulement ses 3 perks de base. Objets, add-ons et offrandes sont autorisés.</p></div></li>
+      <li><span class="num">4</span><div><b>Note le résultat ici</b><p>L'app te dit tout de suite si ton personnage survit, s'il meurt, et si tu captures quelqu'un.</p></div></li>
+    </ol>
+    <div class="sides">
+      <div class="side-card s"><h3>En Survivant</h3><ul>
+        <li><span class="good">Tu t'échappes</span> (porte ou trappe) : tu captures le tueur que tu as affronté.</li>
+        <li><span class="badw">Tu meurs</span> : ton survivant est perdu pour toujours.</li>
+      </ul></div>
+      <div class="side-card k"><h3>En Tueur</h3><ul>
+        <li><span class="good">4 kills</span> : ton tueur survit et tu captures un survivant tué, à coup sûr.</li>
+        <li><span class="good">3 kills + 1 trappe</span> : ton tueur survit, 75 % de chance de capture.</li>
+        <li><span class="badw">Tout le reste</span> (même 3 kills + 1 porte) : ton tueur meurt.</li>
+      </ul></div>
+    </div>
+    <p class="note">Chaque personnage ne peut être capturé qu'une fois. Si tu n'as plus de survivant, tu dois jouer Tueur jusqu'à en recapturer un (et inversement). Si tu quittes une partie volontairement, ton personnage meurt. Ta progression est enregistrée dans ce navigateur. Toutes les règles sont en bas de la page.</p>
+    <div class="ifoot"><span class="note">Tu peux revoir cette aide avec le bouton « Comment jouer ? ».</span><button class="go" id="introGo" type="button">C'est parti</button></div>
+  </div>
+</div>
 
 <main class="band"><div class="wrap">
   <div class="main">
@@ -367,6 +415,17 @@ try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(valid(l))state=Objec
 catch(e){storageOk=false;setSync('Sauvegarde impossible dans ce navigateur (navigation privée ?). Exporte ta sauvegarde pour ne rien perdre.')}
 if(!state.run&&!state.draw)newDraw();
 render();
+
+const IK='nuzlocke-dbd-intro';
+let introBack=null;
+function openIntro(){introBack=document.activeElement;$('intro').hidden=false;document.body.style.overflow='hidden';$('intro').scrollTop=0;$('introGo').focus({preventScroll:true})}
+function closeIntro(){$('intro').hidden=true;document.body.style.overflow='';try{localStorage.setItem(IK,'1')}catch(e){}if(introBack&&introBack.focus)introBack.focus()}
+$('how').addEventListener('click',openIntro);
+$('introGo').addEventListener('click',closeIntro);
+$('intro').addEventListener('click',e=>{if(e.target===$('intro'))closeIntro()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('intro').hidden)closeIntro()});
+let seen=false;try{seen=localStorage.getItem(IK)==='1'}catch(e){}
+if(!seen&&!state.run)openIntro();
 }
 </script>
 </body>
