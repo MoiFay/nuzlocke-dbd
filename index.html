@@ -101,7 +101,13 @@ button.chip.off{opacity:.4}
 .foot{padding-top:0;color:var(--dim);font-size:13px}
 .foot p{max-width:80ch;margin:0}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-.howbtn{margin-top:12px}
+.howrow{margin-top:12px}
+.twitch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;background:#9146ff;color:#fff;font-weight:600;text-decoration:none;border:1px solid #9146ff}
+.twitch:hover{background:#a970ff}
+.twitch:focus-visible{outline:2px solid var(--fog);outline-offset:2px}
+.twitch svg{width:20px;height:20px;flex:none}
+.foot a{color:#c9a7ff}
+.foot .tw{margin-bottom:10px;font-size:15px;color:var(--ink)}
 .intro{position:fixed;inset:0;z-index:50;background:rgba(8,6,9,.86);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,3vh) 16px}
 .intro[hidden]{display:none}
 .ibox{width:100%;max-width:820px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -130,7 +136,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead">Tes personnages ne vivent qu'une fois. Tiens le plus de parties possible.</p><div class="sync" id="sync">Chargement de la sauvegarde…</div><button class="howbtn" id="how" type="button">Comment jouer ?</button></div>
+  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead">Tes personnages ne vivent qu'une fois. Tiens le plus de parties possible.</p><div class="sync" id="sync">Chargement de la sauvegarde…</div><div class="row howrow"><button id="how" type="button">Comment jouer ?</button><a class="twitch" href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2 3 5.4v13.9h4.6V22h2.6l2.7-2.7h3.7L22 14V2H4.3Zm15.9 11.1-2.9 2.9h-4.6l-2.5 2.5V16H6.4V3.7h13.8v9.4Zm-2.9-6v5h-1.7v-5h1.7Zm-4.6 0v5H11v-5h1.7Z"/></svg>Le défi en live sur Twitch</a></div></div>
   <div class="score">
     <svg viewBox="0 0 54 110" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M27 0v40" stroke="#5b5359" stroke-width="4" stroke-dasharray="7 4"/><path d="M27 40v26c0 14-18 16-18 30 0 8 8 12 16 8" stroke="#ece5d8" stroke-width="5"/><path d="M27 66c0 10 10 12 10 22" stroke="#d2232b" stroke-width="3"/></g></svg>
     <div><div class="big" id="count">0</div><div class="lab">parties dans ce défi</div></div>
@@ -196,6 +202,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </div></div>
 
 <footer class="band foot"><div class="wrap">
+  <p class="tw">Créé par MoiFay7uP. Viens voir le défi en live sur <a href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener">twitch.tv/moifay7up</a> : un follow fait déjà plaisir, et rien ne vaut un chat actif pour faire vivre le stream.</p>
   <p>Nuzlocke DBD est un fan-projet non officiel, sans lien avec Behaviour Interactive. Dead by Daylight est une marque de Behaviour Interactive Inc. Les portraits des personnages sont la propriété de Behaviour Interactive et de leurs ayants droit respectifs.</p>
 </div></footer>
 

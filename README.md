@@ -4,6 +4,10 @@ Le défi Nuzlocke adapté à **Dead by Daylight** : tes survivants et tes tueurs
 
 L'app tire tes starters, enregistre chaque partie, gère les captures et le cimetière, et garde ton record.
 
+**Jouer :** https://moifay.github.io/nuzlocke-dbd/
+
+**Le défi en live :** [twitch.tv/moifay7up](https://www.twitch.tv/moifay7up). Un follow fait déjà plaisir, et rien ne vaut un chat actif pour faire vivre le stream.
+
 ## Règles
 
 ### But
