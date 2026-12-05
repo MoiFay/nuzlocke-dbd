@@ -128,6 +128,11 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .good{color:var(--ok);font-weight:600}
 .badw{color:#ff8a8f;font-weight:600}
 .ifoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:8px}
+html[lang=en] [data-l=fr],html[lang=fr] [data-l=en]{display:none!important}
+.lang{gap:0}
+.lang button{min-width:52px;border-radius:0;font-weight:600}
+.lang button:first-child{border-radius:8px 0 0 8px}
+.lang button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 @media(max-width:600px){.sides{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.main,.lower{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.score{gap:18px}.score svg{display:none}.foe{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
@@ -136,17 +141,18 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </head>
 <body>
 <header class="band top"><div class="wrap">
-  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead">Tes personnages ne vivent qu'une fois. Tiens le plus de parties possible.</p><div class="sync" id="sync">Chargement de la sauvegarde…</div><div class="row howrow"><button id="how" type="button">Comment jouer ?</button><a class="twitch" href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2 3 5.4v13.9h4.6V22h2.6l2.7-2.7h3.7L22 14V2H4.3Zm15.9 11.1-2.9 2.9h-4.6l-2.5 2.5V16H6.4V3.7h13.8v9.4Zm-2.9-6v5h-1.7v-5h1.7Zm-4.6 0v5H11v-5h1.7Z"/></svg>Le défi en live sur Twitch</a></div></div>
+  <div><h1>Nuzlocke DBD</h1><p class="lead" id="lead"></p><div class="sync" id="sync"></div><div class="row howrow"><div class="row seg lang" role="group" aria-label="Langue / Language"><button type="button" data-a="lang" data-v="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-a="lang" data-v="en" aria-pressed="false" lang="en">EN</button></div><button id="how" type="button"><span data-l="fr">Comment jouer ?</span><span data-l="en">How to play</span></button><a class="twitch" href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2 3 5.4v13.9h4.6V22h2.6l2.7-2.7h3.7L22 14V2H4.3Zm15.9 11.1-2.9 2.9h-4.6l-2.5 2.5V16H6.4V3.7h13.8v9.4Zm-2.9-6v5h-1.7v-5h1.7Zm-4.6 0v5H11v-5h1.7Z"/></svg><span data-l="fr">Le défi en live sur Twitch</span><span data-l="en">Watch the challenge live on Twitch</span></a></div></div>
   <div class="score">
     <svg viewBox="0 0 54 110" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M27 0v40" stroke="#5b5359" stroke-width="4" stroke-dasharray="7 4"/><path d="M27 40v26c0 14-18 16-18 30 0 8 8 12 16 8" stroke="#ece5d8" stroke-width="5"/><path d="M27 66c0 10 10 12 10 22" stroke="#d2232b" stroke-width="3"/></g></svg>
-    <div><div class="big" id="count">0</div><div class="lab">parties dans ce défi</div></div>
-    <div><div class="rec" id="best">0</div><div class="lab">record</div></div>
+    <div><div class="big" id="count">0</div><div class="lab"><span data-l="fr">parties dans ce défi</span><span data-l="en">games in this challenge</span></div></div>
+    <div><div class="rec" id="best">0</div><div class="lab"><span data-l="fr">record</span><span data-l="en">best</span></div></div>
   </div>
 </div></header>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introT" hidden>
   <div class="ibox">
-    <h2 id="introT">Bienvenue dans le Nuzlocke DBD</h2>
+    <h2 id="introT"><span data-l="fr">Bienvenue dans le Nuzlocke DBD</span><span data-l="en">Welcome to Nuzlocke DBD</span></h2>
+    <div data-l="fr">
     <p class="lede">Un défi pour Dead by Daylight : <b>chaque personnage n'a qu'une vie</b>. Gagne pour recruter de nouveaux personnages, perds et ils partent au cimetière. Ton score, c'est le nombre de parties que tu tiens avant de ne plus avoir personne.</p>
     <ol class="steps">
       <li><span class="num">1</span><div><b>Coche les personnages que tu possèdes</b><p>Dans la section « Personnages possédés », plus bas. Ceux que tu n'as pas ne seront jamais tirés ni capturés.</p></div></li>
@@ -166,7 +172,29 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       </ul></div>
     </div>
     <p class="note">Chaque personnage ne peut être capturé qu'une fois. Si tu n'as plus de survivant, tu dois jouer Tueur jusqu'à en recapturer un (et inversement). Si tu quittes une partie volontairement, ton personnage meurt. Ta progression est enregistrée dans ce navigateur. Toutes les règles sont en bas de la page.</p>
-    <div class="ifoot"><span class="note">Tu peux revoir cette aide avec le bouton « Comment jouer ? ».</span><button class="go" id="introGo" type="button">C'est parti</button></div>
+    </div>
+    <div data-l="en">
+    <p class="lede">A challenge for Dead by Daylight: <b>every character only has one life</b>. Win to recruit new characters, lose and they go to the graveyard. Your score is the number of games you last before you have no one left.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Tick the characters you own</b><p>In the “Owned characters” section further down. Characters you don't own are never drawn or captured.</p></div></li>
+      <li><span class="num">2</span><div><b>Choose your starters</b><p>The app draws 3 survivors and 3 killers at random. You keep 1 of each: they are your only characters at the start.</p></div></li>
+      <li><span class="num">3</span><div><b>Play a match in DBD</b><p>With a character who is still alive, as Survivor or Killer. Only their 3 base perks. Items, add-ons and offerings are allowed.</p></div></li>
+      <li><span class="num">4</span><div><b>Enter the result here</b><p>The app tells you right away whether your character survives or dies, and whether you capture someone.</p></div></li>
+    </ol>
+    <div class="sides">
+      <div class="side-card s"><h3>As a Survivor</h3><ul>
+        <li><span class="good">You escape</span> (gate or hatch): you capture the killer you faced.</li>
+        <li><span class="badw">You die</span>: your survivor is gone for good.</li>
+      </ul></div>
+      <div class="side-card k"><h3>As a Killer</h3><ul>
+        <li><span class="good">4 kills</span>: your killer survives and you capture one of the killed survivors, guaranteed.</li>
+        <li><span class="good">3 kills + 1 hatch</span>: your killer survives, 75% chance to capture.</li>
+        <li><span class="badw">Anything else</span> (even 3 kills + 1 gate): your killer dies.</li>
+      </ul></div>
+    </div>
+    <p class="note">Each character can only be captured once. If you have no survivors left, you must play Killer until you capture one again (and the other way round). If you leave a match on purpose, your character dies. Your progress is saved in this browser. The full rules are at the bottom of the page.</p>
+    </div>
+    <div class="ifoot"><span class="note"><span data-l="fr">Tu peux revoir cette aide avec le bouton « Comment jouer ? ».</span><span data-l="en">You can open this help again with the “How to play” button.</span></span><div class="row"><div class="row seg lang" role="group" aria-label="Langue / Language"><button type="button" data-a="lang" data-v="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-a="lang" data-v="en" aria-pressed="false" lang="en">EN</button></div><button class="go" id="introGo" type="button"><span data-l="fr">C'est parti</span><span data-l="en">Let's go</span></button></div></div>
   </div>
 </div>
 
@@ -178,13 +206,13 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 </div></main>
 
 <div class="band" style="padding-top:0"><div class="wrap lower">
-  <div class="panel"><h2>Historique</h2><ul class="log" id="log"></ul></div>
-  <div class="panel"><h2>Personnages possédés</h2><p class="note">Seuls les personnages possédés peuvent être tirés ou capturés. Touche un nom pour le cocher ou le décocher.</p><div id="owned"></div></div>
+  <div class="panel"><h2><span data-l="fr">Historique</span><span data-l="en">History</span></h2><ul class="log" id="log"></ul></div>
+  <div class="panel"><h2><span data-l="fr">Personnages possédés</span><span data-l="en">Owned characters</span></h2><p class="note"><span data-l="fr">Seuls les personnages possédés peuvent être tirés ou capturés. Touche un nom pour le cocher ou le décocher.</span><span data-l="en">Only owned characters can be drawn or captured. Tap a name to tick or untick it.</span></p><div id="owned"></div></div>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap panel">
-  <h2>Règles</h2>
-  <div class="rules">
+  <h2><span data-l="fr">Règles</span><span data-l="en">Rules</span></h2>
+  <div class="rules" data-l="fr">
     <section><h3>But</h3><ul><li>Jouer le plus de parties possible. Toutes comptent, même celle qui termine le défi.</li><li>Départ : 3 survivants et 3 tueurs tirés au hasard, tu en gardes 1 de chaque.</li></ul></section>
     <section><h3>En partie</h3><ul><li>Seulement les 3 perks de base du personnage joué.</li><li>Objets, add-ons et offrandes autorisés.</li><li>À chaque partie, tu choisis de jouer Survivant ou Tueur, sauf si tu n’as plus aucun personnage d’un des deux côtés.</li></ul></section>
     <section><h3>Survivant</h3><ul><li>Évasion (porte ou trappe) ou tueur qui quitte : tu captures le tueur affronté s'il n'a jamais été capturé.</li><li>Mort : survivant perdu pour toujours.</li></ul></section>
@@ -192,173 +220,248 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     <section><h3>Déconnexions</h3><ul><li>Tu quittes volontairement : ton personnage meurt.</li><li>Bug ou crash : ne saisis pas la partie, elle ne compte pas.</li></ul></section>
     <section><h3>Fin</h3><ul><li>Chaque personnage n'est capturable qu'une fois.</li><li>Plus de survivants : Tueur obligatoire, et inversement.</li><li>Plus aucun personnage : le défi est terminé.</li></ul></section>
   </div>
+  <div class="rules" data-l="en">
+    <section><h3>Goal</h3><ul><li>Play as many games as possible. Every game counts, even the one that ends the challenge.</li><li>Start: 3 survivors and 3 killers drawn at random, you keep 1 of each.</li></ul></section>
+    <section><h3>In a match</h3><ul><li>Only the 3 base perks of the character you play.</li><li>Items, add-ons and offerings allowed.</li><li>Each game, you choose to play Survivor or Killer, unless you have no characters left on one side.</li></ul></section>
+    <section><h3>Survivor</h3><ul><li>Escape (gate or hatch), or the killer leaves: you capture the killer you faced if they were never captured.</li><li>Death: the survivor is gone for good.</li></ul></section>
+    <section><h3>Killer</h3><ul><li>Win: 4 kills, or 3 kills + 1 hatch escape. Otherwise the killer dies (3 kills + 1 gate escape = loss).</li><li>4 kills: 100% capture. 3 kills + hatch: a 75% roll.</li><li>1 capture max, you choose among the killed survivors who were never captured.</li><li>A survivor replaced by a bot counts as that survivor.</li></ul></section>
+    <section><h3>Disconnects</h3><ul><li>You leave on purpose: your character dies.</li><li>Bug or crash: don't enter the game, it doesn't count.</li></ul></section>
+    <section><h3>End</h3><ul><li>Each character can only be captured once.</li><li>No survivors left: you must play Killer, and the other way round.</li><li>No characters left: the challenge is over.</li></ul></section>
+  </div>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap panel">
-  <h2>Sauvegarde</h2>
-  <p class="note">Ta partie est enregistrée dans ce navigateur, sur cet appareil. Elle est perdue si tu effaces les données du navigateur. Exporte-la régulièrement, et importe le fichier pour continuer sur un autre appareil.</p>
-  <div class="row" style="margin-top:12px"><button id="exp">Exporter ma sauvegarde</button><label class="btn" for="imp">Importer une sauvegarde</label><input type="file" id="imp" accept=".json,application/json" class="vh"></div>
+  <h2><span data-l="fr">Sauvegarde</span><span data-l="en">Save</span></h2>
+  <p class="note"><span data-l="fr">Ta partie est enregistrée dans ce navigateur, sur cet appareil. Elle est perdue si tu effaces les données du navigateur. Exporte-la régulièrement, et importe le fichier pour continuer sur un autre appareil.</span><span data-l="en">Your run is saved in this browser, on this device. It is lost if you clear your browser data. Export it regularly, and import the file to continue on another device.</span></p>
+  <div class="row" style="margin-top:12px"><button id="exp"><span data-l="fr">Exporter ma sauvegarde</span><span data-l="en">Export my save</span></button><label class="btn" for="imp"><span data-l="fr">Importer une sauvegarde</span><span data-l="en">Import a save</span></label><input type="file" id="imp" accept=".json,application/json" class="vh"></div>
   <p class="note" id="iomsg" role="status" style="margin-top:8px"></p>
 </div></div>
 
 <footer class="band foot"><div class="wrap">
-  <p class="tw">Créé par MoiFay7uP. Viens voir le défi en live sur <a href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener">twitch.tv/moifay7up</a> : un follow fait déjà plaisir, et rien ne vaut un chat actif pour faire vivre le stream.</p>
-  <p>Nuzlocke DBD est un fan-projet non officiel, sans lien avec Behaviour Interactive. Dead by Daylight est une marque de Behaviour Interactive Inc. Les portraits des personnages sont la propriété de Behaviour Interactive et de leurs ayants droit respectifs.</p>
+  <p class="tw" data-l="fr">Créé par MoiFay7uP. Viens voir le défi en live sur <a href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener">twitch.tv/moifay7up</a> : un follow fait déjà plaisir, et rien ne vaut un chat actif pour faire vivre le stream.</p>
+  <p class="tw" data-l="en">Made by MoiFay7uP. Watch the challenge live on <a href="https://www.twitch.tv/moifay7up" target="_blank" rel="noopener">twitch.tv/moifay7up</a>: a follow already means a lot, and nothing beats an active chat to keep the stream alive.</p>
+  <p data-l="fr">Nuzlocke DBD est un fan-projet non officiel, sans lien avec Behaviour Interactive. Dead by Daylight est une marque de Behaviour Interactive Inc. Les portraits des personnages sont la propriété de Behaviour Interactive et de leurs ayants droit respectifs.</p>
+  <p data-l="en">Nuzlocke DBD is an unofficial fan project, not affiliated with Behaviour Interactive. Dead by Daylight is a trademark of Behaviour Interactive Inc. Character portraits are the property of Behaviour Interactive and their respective rights holders.</p>
 </div></footer>
 
 <script>
 {
-const S=["Dwight Fairfield","Meg Thomas","Claudette Morel","Jake Park","Nea Karlsson","Laurie Strode","Ace Visconti","Bill Overbeck","Feng Min","David King","Quentin Smith","David Tapp","Kate Denson","Adam Francis","Jeff Johansen","Jane Romero","Ash Williams","Nancy Wheeler","Steve Harrington","Yui Kimura","Zarina Kassir","Cheryl Mason","Felix Richter","Élodie Rakoto","Yun-Jin Lee","Jill Valentine","Leon S. Kennedy","Mikaela Reid","Jonah Vasquez","Yoichi Asakawa","Haddie Kaur","Ada Wong","Rebecca Chambers","Vittorio Toscano","Thalita Lyra","Renato Lyra","Gabriel Soma","Nicolas Cage","Ellen Ripley","Alan Wake","Sable Ward","Aestri Yazar","Lara Croft","Trevor Belmont","Taurie Cain","Orela Rose","Rick Grimes","Michonne Grimes","Vee Boonyasak","Dustin Henderson","Eleven","Kwon Tae-Young","Shane Wiigwaas","Aurora Stardotter","Sienna Shaw"];
-const IMG=new Set();
-/* clé interne (ne pas changer : sauvegardes et images) | titre officiel français (wiki DBD FR) */
-const K=["Trapper|Le Piégeur","Wraith|Le Spectre","Hillbilly|Le Montagnard","Nurse|L'Infirmière","Shape|La Silhouette","Hag|La Harpie","Doctor|Le Docteur","Huntress|La Chasseuse","Cannibal|Le Cannibale","Nightmare|Le Cauchemar","Pig|Le Cochon","Clown|Le Clown","Spirit|L'Esprit","Legion|La Légion","Plague|L'Épidémie","Ghost Face|Ghost Face","Demogorgon|Le Démogorgon","Oni|L'Oni","Deathslinger|Le Lance-Mort","Executioner|Le Bourreau","Blight|Le Fléau","Twins|Les Jumeaux","Trickster|Le Farceur","Nemesis|Le Nemesis","Cenobite|Le Cénobite","Artist|L'Artiste","Onryō|L'Onryō","Dredge|Le Dragage","Mastermind|Le Mastermind","Knight|Le Chevalier","Skull Merchant|La Marchande de Crânes","Singularity|La Singularité","Xenomorph|Le Xénomorphe","Good Guy|Le Brave Gars","Unknown|L'Inconnu","Lich|La Liche","Dark Lord|Le Seigneur des Ténèbres","Houndmaster|La Maîtresse des Molosses","Ghoul|La Goule","Animatronic|L'Animatronique","Krasue|Le Krasue","First|Le Premier","Jason Voorhees|Le Slasher","Le Jugement|Le Jugement","Art the Clown|Le Terrifier"];
+/* clé interne (ne pas changer : sauvegardes et images) | nom officiel anglais | nom officiel français (wiki DBD EN et FR). Sans nom : la clé. Sans nom français : le nom anglais. */
+const S=["Dwight Fairfield","Meg Thomas","Claudette Morel","Jake Park","Nea Karlsson","Laurie Strode","Ace Visconti","Bill Overbeck","Feng Min","David King","Quentin Smith","David Tapp","Kate Denson","Adam Francis","Jeff Johansen","Jane Romero","Ash Williams","Nancy Wheeler","Steve Harrington","Yui Kimura","Zarina Kassir","Cheryl Mason","Felix Richter","Élodie Rakoto","Yun-Jin Lee|Lee Yun-jin","Jill Valentine","Leon S. Kennedy|Leon Scott Kennedy","Mikaela Reid","Jonah Vasquez","Yoichi Asakawa","Haddie Kaur","Ada Wong","Rebecca Chambers","Vittorio Toscano","Thalita Lyra","Renato Lyra","Gabriel Soma","Nicolas Cage","Ellen Ripley","Alan Wake","Sable Ward","Aestri Yazar|Aestri Yazar & Baermar Uraz","Lara Croft","Trevor Belmont","Taurie Cain","Orela Rose","Rick Grimes","Michonne Grimes","Vee Boonyasak","Dustin Henderson","Eleven|Eleven|Onze","Kwon Tae-Young|Kwon Tae-young","Shane Wiigwaas","Aurora Stardotter","Sienna Shaw"];
+const K=["Trapper|The Trapper|Le Piégeur","Wraith|The Wraith|Le Spectre","Hillbilly|The Hillbilly|Le Montagnard","Nurse|The Nurse|L'Infirmière","Shape|The Shape|La Silhouette","Hag|The Hag|La Harpie","Doctor|The Doctor|Le Docteur","Huntress|The Huntress|La Chasseuse","Cannibal|The Cannibal|Le Cannibale","Nightmare|The Nightmare|Le Cauchemar","Pig|The Pig|Le Cochon","Clown|The Clown|Le Clown","Spirit|The Spirit|L'Esprit","Legion|The Legion|La Légion","Plague|The Plague|L'Épidémie","Ghost Face|The Ghost Face|Ghost Face","Demogorgon|The Demogorgon|Le Démogorgon","Oni|The Oni|L'Oni","Deathslinger|The Deathslinger|Le Lance-Mort","Executioner|The Executioner|Le Bourreau","Blight|The Blight|Le Fléau","Twins|The Twins|Les Jumeaux","Trickster|The Trickster|Le Farceur","Nemesis|The Nemesis|Le Nemesis","Cenobite|The Cenobite|Le Cénobite","Artist|The Artist|L'Artiste","Onryō|The Onryō|L'Onryō","Dredge|The Dredge|Le Dragage","Mastermind|The Mastermind|Le Mastermind","Knight|The Knight|Le Chevalier","Skull Merchant|The Skull Merchant|La Marchande de Crânes","Singularity|The Singularity|La Singularité","Xenomorph|The Xenomorph|Le Xénomorphe","Good Guy|The Good Guy|Le Brave Gars","Unknown|The Unknown|L'Inconnu","Lich|The Lich|La Liche","Dark Lord|The Dark Lord|Le Seigneur des Ténèbres","Houndmaster|The Houndmaster|La Maîtresse des Molosses","Ghoul|The Ghoul|La Goule","Animatronic|The Animatronic|L'Animatronique","Krasue|The Krasue|Le Krasue","First|The First|Le Premier","Jason Voorhees|The Slasher|Le Slasher","Le Jugement|The Judgment|Le Jugement","Art the Clown|The Terrifier|Le Terrifier"];
+const T={
+fr:{
+  desc:"Le défi Nuzlocke adapté à Dead by Daylight : tes survivants et tes tueurs ne vivent qu'une fois. Fan-projet non officiel.",
+  leadNone:'Tire tes starters et commence le défi.',leadOver:'Plus aucun personnage jouable : le défi est terminé.',leadRun:(a,d)=>`${a} personnages encore en vie, ${d} au cimetière.`,
+  saved:'Sauvegardé dans ce navigateur.',noSave:'Sauvegarde impossible dans ce navigateur (navigation privée ?). Exporte ta sauvegarde pour ne rien perdre.',
+  startT:'Le défi commence',starters:(a,b)=>`Starters : ${a} et ${b}.`,undoT:'Dernière partie annulée',undoL:'Le roster est revenu à l’état d’avant.',
+  notOwned:n=>`${n} n'est pas possédé : pas de capture.`,already:n=>`${n} a déjà été capturé une fois : pas de capture.`,
+  wPending:'Choisis d’abord le survivant à capturer.',wChar:'Choisis ton personnage.',wOpp:'Indique le tueur affronté pour savoir s’il est capturé.',wSet:'Indique pour chaque survivant : tué, sorti par la porte ou trappe.',wMissing:'Choisis le survivant pour chaque kill : c’est nécessaire pour la capture.',
+  res_esc:'Évasion par la porte',res_hatch:'Évasion par la trappe',res_kq:'Le tueur a quitté (victoire)',res_dead:'Mort',res_dc:'Déconnexion volontaire',
+  label:(k,h,d)=>{if(k===4)return '4 kills';const p=[`${k} kill${k>1?'s':''}`];if(h)p.push(`${h} trappe${h>1?'s':''}`);if(d)p.push(`${d} porte${d>1?'s':''}`);return p.join(' + ')},
+  noneCap:'Aucun survivant tué n’est capturable.',rollFail:r=>`Capture ratée : jet de ${r} sur 100 (il fallait 75 ou moins).`,rollOk:r=>`Jet de ${r} sur 100 : capture réussie.`,
+  dies:n=>`${n} part au cimetière, c’est définitif.`,lives:n=>`${n} survit.`,capL:n=>`Capture : ${n} rejoint ton roster.`,pickBelow:'Choisis ci-dessous le survivant à capturer.',gameT:(n,r)=>`Partie ${n} : ${r}`,
+  capT:n=>`Capture : ${n}`,capJoin:'Ce survivant rejoint ton roster.',
+  noneOwned:'Aucun personnage possédé ici.',drawT:'Choisis tes starters',drawN:"Garde 1 survivant et 1 tueur. Vérifie d'abord tes personnages possédés plus bas : les modifier refait le tirage.",surv:'Survivants',kill:'Tueurs',startBtn:'Commencer le défi',
+  overT:'Défi terminé',overP:b=>`parties jouées. Record : ${b}.`,again:'Nouveau défi',undoLast:'Annuler la dernière partie',undoThis:'Annuler cette partie',
+  capChooseT:'Choisis ta capture',capChooseN:'Un seul survivant parmi ceux-ci rejoint ton roster.',
+  forcedS:'Tu n’as plus de survivant : tu dois jouer Tueur jusqu’à en capturer un.',forcedK:'Tu n’as plus de tueur : tu dois jouer Survivant jusqu’à en capturer un.',
+  gameN:n=>`Partie ${n}`,s1:'Survivant',k1:'Tueur',charPlayed:'Personnage joué',result:'Résultat',
+  o_esc:'Évasion par la porte',o_hatch:'Évasion par la trappe',o_kq:'Le tueur a quitté la partie',o_dead:'Mort (sacrifié ou tué)',o_dc:'J’ai quitté volontairement',o_normal:'Partie jouée',
+  faced:'Tueur affronté',choose:'Choisir…',tagNotOwned:' (non possédé)',tagAlready:' (déjà capturé)',
+  vDie:'Ton survivant mourra.',vPickK:'Choisis le tueur pour voir la capture.',vLiveCap:n=>`Ton survivant vit et tu captures ${n}.`,vLive:'Ton survivant vit.',
+  foes:'Les 4 survivants (un bot compte comme le survivant qu’il remplace)',survN:i=>`Survivant ${i}`,optional:' (facultatif)',st_kill:'Tué',st_door:'Porte',st_hatch:'Trappe',
+  vSet:'Indique le sort de chaque survivant : tué, sorti par la porte ou par la trappe.',vLose:(l,door)=>`${l} : défaite, ton tueur mourra.${door?' Une sortie par la porte compte comme une défaite.':''}`,vWin:l=>`${l} : victoire, ton tueur survit.`,vPickKilled:'Choisis les survivants tués pour la capture.',vCap:(p,list)=>`Capture à ${p} % parmi : ${list}.`,vKdc:'Ton tueur mourra.',
+  validate:'Valider la partie',
+  rosterT:'Ton roster',rosterEmpty:'Il se remplira avec tes deux starters, puis avec chaque capture.',aliveS:'Survivants vivants',aliveK:'Tueurs vivants',none:'Aucun.',grave:'Cimetière',nobody:'Personne pour l’instant.',left:(s,k)=>`Encore capturables : ${s} survivants, ${k} tueurs`,quit:'Abandonner ce défi',quitC:'Confirmer l’abandon du défi',
+  logEmpty:'Aucune partie jouée pour l’instant.',tagDead:'mort',tagCap:n=>`capture : ${n}`,vs:n=>`Contre ${n}`,killedL:'Tués : ',
+  ownedN:(n,t)=>`${n} / ${t} possédés`,all:'Tout cocher',noneBtn:'Tout décocher',addL:'Ajouter un personnage manquant (nouveau chapitre)',addPh:'Nom du personnage',add:'Ajouter',
+  exported:'Sauvegarde exportée. Garde ce fichier en lieu sûr.',badFile:'Ce fichier n’est pas une sauvegarde Nuzlocke DBD valide.',impT:'Sauvegarde importée',impRun:n=>`Défi en cours : ${n} parties.`,impNone:'Aucun défi en cours.',imported:'Sauvegarde importée.'
+},
+en:{
+  desc:"The Nuzlocke challenge for Dead by Daylight: your survivors and killers only live once. Unofficial fan project.",
+  leadNone:'Draw your starters and begin the challenge.',leadOver:'No playable characters left: the challenge is over.',leadRun:(a,d)=>`${a} character${a===1?'':'s'} still alive, ${d} in the graveyard.`,
+  saved:'Saved in this browser.',noSave:'Cannot save in this browser (private browsing?). Export your save so you don’t lose anything.',
+  startT:'The challenge begins',starters:(a,b)=>`Starters: ${a} and ${b}.`,undoT:'Last game undone',undoL:'Your roster is back to how it was before.',
+  notOwned:n=>`${n} is not owned: no capture.`,already:n=>`${n} has already been captured once: no capture.`,
+  wPending:'Pick the survivor to capture first.',wChar:'Pick your character.',wOpp:'Select the killer you faced to see whether you capture them.',wSet:'For each survivor, mark: killed, gate or hatch.',wMissing:'Pick the survivor for each kill: it is needed for the capture.',
+  res_esc:'Escaped through the gate',res_hatch:'Escaped through the hatch',res_kq:'The killer left (win)',res_dead:'Died',res_dc:'Left on purpose',
+  label:(k,h,d)=>{if(k===4)return '4 kills';const p=[`${k} kill${k===1?'':'s'}`];if(h)p.push(`${h} hatch${h>1?'es':''}`);if(d)p.push(`${d} gate${d>1?'s':''}`);return p.join(' + ')},
+  noneCap:'None of the killed survivors can be captured.',rollFail:r=>`Capture failed: rolled ${r} out of 100 (needed 75 or less).`,rollOk:r=>`Rolled ${r} out of 100: capture succeeded.`,
+  dies:n=>`${n} goes to the graveyard, for good.`,lives:n=>`${n} survives.`,capL:n=>`Capture: ${n} joins your roster.`,pickBelow:'Pick the survivor to capture below.',gameT:(n,r)=>`Game ${n}: ${r}`,
+  capT:n=>`Capture: ${n}`,capJoin:'This survivor joins your roster.',
+  noneOwned:'No owned characters here.',drawT:'Choose your starters',drawN:'Keep 1 survivor and 1 killer. Check your owned characters further down first: changing them redraws.',surv:'Survivors',kill:'Killers',startBtn:'Start the challenge',
+  overT:'Challenge over',overP:b=>`games played. Best: ${b}.`,again:'New challenge',undoLast:'Undo last game',undoThis:'Undo this game',
+  capChooseT:'Choose your capture',capChooseN:'Only one of these survivors joins your roster.',
+  forcedS:'You have no survivors left: you must play Killer until you capture one.',forcedK:'You have no killers left: you must play Survivor until you capture one.',
+  gameN:n=>`Game ${n}`,s1:'Survivor',k1:'Killer',charPlayed:'Character played',result:'Result',
+  o_esc:'Escaped through the gate',o_hatch:'Escaped through the hatch',o_kq:'The killer left the match',o_dead:'Died (sacrificed or killed)',o_dc:'I left on purpose',o_normal:'Match played',
+  faced:'Killer faced',choose:'Choose…',tagNotOwned:' (not owned)',tagAlready:' (already captured)',
+  vDie:'Your survivor will die.',vPickK:'Pick the killer to see the capture.',vLiveCap:n=>`Your survivor lives and you capture ${n}.`,vLive:'Your survivor lives.',
+  foes:'The 4 survivors (a bot counts as the survivor it replaces)',survN:i=>`Survivor ${i}`,optional:' (optional)',st_kill:'Killed',st_door:'Gate',st_hatch:'Hatch',
+  vSet:'Mark what happened to each survivor: killed, gate or hatch.',vLose:(l,door)=>`${l}: loss, your killer will die.${door?' A gate escape counts as a loss.':''}`,vWin:l=>`${l}: win, your killer survives.`,vPickKilled:'Pick the killed survivors for the capture.',vCap:(p,list)=>`${p}% capture among: ${list}.`,vKdc:'Your killer will die.',
+  validate:'Record this game',
+  rosterT:'Your roster',rosterEmpty:'It fills up with your two starters, then with each capture.',aliveS:'Survivors alive',aliveK:'Killers alive',none:'None.',grave:'Graveyard',nobody:'Nobody yet.',left:(s,k)=>`Still capturable: ${s} survivors, ${k} killers`,quit:'Abandon this challenge',quitC:'Confirm abandoning the challenge',
+  logEmpty:'No games played yet.',tagDead:'dead',tagCap:n=>`capture: ${n}`,vs:n=>`Against ${n}`,killedL:'Killed: ',
+  ownedN:(n,t)=>`${n} / ${t} owned`,all:'Select all',noneBtn:'Deselect all',addL:'Add a missing character (new chapter)',addPh:'Character name',add:'Add',
+  exported:'Save exported. Keep this file somewhere safe.',badFile:'This file is not a valid Nuzlocke DBD save.',impT:'Save imported',impRun:n=>`Challenge in progress: ${n} games.`,impNone:'No challenge in progress.',imported:'Save imported.'
+}};
+const LK='nuzlocke-dbd-lang';
+let L='fr';
+const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-for(const n of S)IMG.add('s-'+slug(n));
-for(const n of K)IMG.add('k-'+slug(n.split('|')[0]));
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const parse=(side,n)=>{const [k,en,fr]=n.split('|');return {id:side+':'+slug(k),en:en||k,fr:fr||en||k}};
+const BASE={s:S.map(n=>parse('s',n)),k:K.map(n=>parse('k',n))};
+const IMG=new Set([...BASE.s,...BASE.k].map(c=>c.id.replace(':','-')));
 const LS='nuzlocke-dbd-v1';
 const fresh=()=>({v:1,t:0,owned:{},custom:[],run:null,draw:null,pending:null,undo:[],best:0,runs:[]});
 let state=fresh();
 const ui={side:null,char:'',out:'esc',opp:'',foe:[0,1,2,3].map(()=>({id:'',st:''})),msg:null,arm:false,tab:'s'};
 
-const sortKey=n=>n.replace(/^(The |Les |Le |La |L')/,'');
-const chars=side=>[...(side==='s'?S:K).map(n=>{const [k,d]=n.split('|');return {id:side+':'+slug(k),name:d||k,side}}),...state.custom.filter(c=>c.side===side)].sort((a,b)=>sortKey(a.name).localeCompare(sortKey(b.name),'fr',{sensitivity:'base'}));
+const sortKey=n=>n.replace(/^(The |Les |Le |La |L['’])/,'');
+const cmp=(a,b)=>sortKey(a).localeCompare(sortKey(b),L,{sensitivity:'base'});
+const chars=side=>[...BASE[side].map(c=>({id:c.id,name:c[L],side})),...state.custom.filter(c=>c.side===side)].sort((a,b)=>cmp(a.name,b.name));
 let index={};
 const reindex=()=>{index={};for(const c of [...chars('s'),...chars('k')])index[c.id]=c};
 const who=id=>index[id]||{id,name:String(id).slice(2),side:String(id)[0]};
+const nm=id=>who(id).name;
 const owned=id=>state.owned[id]!==false;
-const ini=n=>n.replace(/^(The |Les |Le |La |L')/,'').split(/[\s.-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const ini=n=>sortKey(n).split(/[\s.&-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const face=id=>{const c=who(id),f=String(id).replace(':','-');return IMG.has(f)?`<i class="pic"><img src="img/${esc(f)}.jpg" alt="" loading="lazy"></i>`:`<i>${esc(ini(c.name))}</i>`};
 const chip=(id,cls='')=>{const c=who(id);return `<span class="chip ${c.side} ${cls}">${face(id)}<span>${esc(c.name)}</span></span>`};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const capturable=id=>!!id&&owned(id)&&!state.run.captured.includes(id);
-const why=id=>!owned(id)?`${who(id).name} n'est pas possédé : pas de capture.`:`${who(id).name} a déjà été capturé une fois : pas de capture.`;
+const whyCode=id=>({c:owned(id)?'already':'notOwned',id});
+/* les parties gardent un code (rc, kc, nc) pour s'afficher dans la langue choisie ; res et note restent pour les anciennes sauvegardes */
+const resTxt=g=>!g.rc?g.res:g.rc==='k'?t('label',...g.kc):t('res_'+g.rc);
+const noteTxt=g=>{const n=g.nc;if(!n)return g.note||'';return n.c==='rollFail'?t('rollFail',n.roll):n.c==='noneCap'?t('noneCap'):t(n.c,nm(n.id))};
+const val=x=>typeof x==='function'?x():x;
 
 function newDraw(){state.draw={s:shuffle(chars('s').filter(c=>owned(c.id))).slice(0,3).map(c=>c.id),k:shuffle(chars('k').filter(c=>owned(c.id))).slice(0,3).map(c=>c.id),ps:null,pk:null}}
-function startRun(){const d=state.draw;state.run={n:0,alive:{s:[d.ps],k:[d.pk]},dead:[],captured:[d.ps,d.pk],games:[],over:false,start:Date.now()};state.draw=null;state.pending=null;state.undo=[];ui.side=null;ui.msg={kind:'good',title:'Le défi commence',lines:[`Starters : ${who(d.ps).name} et ${who(d.pk).name}.`]};commit()}
+function startRun(){const d=state.draw;state.run={n:0,alive:{s:[d.ps],k:[d.pk]},dead:[],captured:[d.ps,d.pk],games:[],over:false,start:Date.now()};state.draw=null;state.pending=null;state.undo=[];ui.side=null;ui.msg={kind:'good',title:()=>t('startT'),lines:[()=>t('starters',nm(d.ps),nm(d.pk))]};commit()}
 function snap(){const r=state.run;return JSON.stringify({alive:r.alive,dead:r.dead,captured:r.captured,n:r.n,over:r.over,len:r.games.length,pending:state.pending,best:state.best,runs:state.runs.length})}
-function undo(){const u=state.undo.pop();if(!u)return;const o=JSON.parse(u),r=state.run;Object.assign(r,{alive:o.alive,dead:o.dead,captured:o.captured,n:o.n,over:o.over});r.games.length=o.len;state.pending=o.pending;state.best=o.best;state.runs.length=o.runs;ui.msg={kind:'',title:'Dernière partie annulée',lines:['Le roster est revenu à l’état d’avant.']};commit()}
+function undo(){const u=state.undo.pop();if(!u)return;const o=JSON.parse(u),r=state.run;Object.assign(r,{alive:o.alive,dead:o.dead,captured:o.captured,n:o.n,over:o.over});r.games.length=o.len;state.pending=o.pending;state.best=o.best;state.runs.length=o.runs;ui.msg={kind:'',title:()=>t('undoT'),lines:[()=>t('undoL')]};commit()}
 function capture(id){const r=state.run;r.alive[id[0]].push(id);r.captured.push(id)}
 function tally(){
   const f=ui.foe,kl=f.filter(x=>x.st==='kill'),k=kl.length,h=f.filter(x=>x.st==='hatch').length,d=f.filter(x=>x.st==='door').length;
-  const parts=[`${k} kill${k>1?'s':''}`];if(h)parts.push(`${h} trappe${h>1?'s':''}`);if(d)parts.push(`${d} porte${d>1?'s':''}`);
-  return {k,h,d,set:f.every(x=>x.st),ids:kl.map(x=>x.id).filter(Boolean),missing:kl.some(x=>!x.id),win:k===4||(k===3&&h===1),label:k===4?'4 kills':parts.join(' + ')};
+  return {k,h,d,set:f.every(x=>x.st),ids:kl.map(x=>x.id).filter(Boolean),missing:kl.some(x=>!x.id),win:k===4||(k===3&&h===1),label:t('label',k,h,d)};
 }
-function warn(t){ui.msg={kind:'bad',title:t,lines:[]};render()}
+function warn(k){ui.msg={kind:'bad',title:()=>t(k),lines:[]};render()}
 
 function play(){
   const r=state.run,f=ui,c=f.char;
-  if(state.pending)return warn('Choisis d’abord le survivant à capturer.');
-  if(!c)return warn('Choisis ton personnage.');
+  if(state.pending)return warn('wPending');
+  if(!c)return warn('wChar');
   const before=snap();
   const g={n:r.n+1,side:f.side,char:c,t:Date.now(),res:'',cap:null,note:''};const lines=[];let dies=false;
   if(f.side==='s'){
     const win=['esc','hatch','kq'].includes(f.out);
-    if(win&&!f.opp)return warn('Indique le tueur affronté pour savoir s’il est capturé.');
-    g.opp=f.opp||null;
-    g.res={esc:'Évasion par la porte',hatch:'Évasion par la trappe',kq:'Le tueur a quitté (victoire)',dead:'Mort',dc:'Déconnexion volontaire'}[f.out];
-    if(win){if(capturable(f.opp))g.cap=f.opp;else g.note=why(f.opp)}else dies=true;
+    if(win&&!f.opp)return warn('wOpp');
+    g.opp=f.opp||null;g.rc=f.out;
+    if(win){if(capturable(f.opp))g.cap=f.opp;else g.nc=whyCode(f.opp)}else dies=true;
   }else{
-    if(f.out==='dc'){dies=true;g.res='Déconnexion volontaire'}
+    if(f.out==='dc'){dies=true;g.rc='dc'}
     else{
-      const t=tally();
-      if(!t.set)return warn('Indique pour chaque survivant : tué, sorti par la porte ou trappe.');
-      if(t.missing)return warn('Choisis le survivant pour chaque kill : c’est nécessaire pour la capture.');
-      const killed=t.ids,k=t.k,win=t.win,hatch=win&&k===3;
-      g.killed=killed;g.res=t.label;
+      const tl=tally();
+      if(!tl.set)return warn('wSet');
+      if(tl.missing)return warn('wMissing');
+      const killed=tl.ids,k=tl.k,win=tl.win,hatch=win&&k===3;
+      g.killed=killed;g.rc='k';g.kc=[tl.k,tl.h,tl.d];
       if(!win)dies=true;
       else{
         const el=[...new Set(killed)].filter(capturable);
-        if(!el.length)g.note='Aucun survivant tué n’est capturable.';
+        if(!el.length)g.nc={c:'noneCap'};
         else{
           let ok=true;if(hatch){g.roll=1+Math.floor(Math.random()*100);ok=g.roll<=75}
-          if(!ok)g.note=`Capture ratée : jet de ${g.roll} sur 100 (il fallait 75 ou moins).`;
-          else{if(hatch)lines.push(`Jet de ${g.roll} sur 100 : capture réussie.`);if(el.length===1)g.cap=el[0];else state.pending={n:g.n,opts:el}}
+          if(!ok)g.nc={c:'rollFail',roll:g.roll};
+          else{if(hatch)lines.push(()=>t('rollOk',g.roll));if(el.length===1)g.cap=el[0];else state.pending={n:g.n,opts:el}}
         }
       }
     }
   }
+  g.res=resTxt(g);g.note=noteTxt(g);
   state.undo.push(before);if(state.undo.length>10)state.undo.shift();
   r.n++;r.games.push(g);
-  const name=who(c).name;
-  if(dies){r.alive[f.side]=r.alive[f.side].filter(x=>x!==c);r.dead.push(c);g.died=true;lines.unshift(`${name} part au cimetière, c’est définitif.`);f.char=''}
-  else lines.unshift(`${name} survit.`);
-  if(g.cap){capture(g.cap);lines.push(`Capture : ${who(g.cap).name} rejoint ton roster.`)}
-  if(g.note)lines.push(g.note);
-  if(state.pending)lines.push('Choisis ci-dessous le survivant à capturer.');
+  if(dies){r.alive[f.side]=r.alive[f.side].filter(x=>x!==c);r.dead.push(c);g.died=true;lines.unshift(()=>t('dies',nm(c)));f.char=''}
+  else lines.unshift(()=>t('lives',nm(c)));
+  if(g.cap){capture(g.cap);lines.push(()=>t('capL',nm(g.cap)))}
+  if(g.nc)lines.push(()=>noteTxt(g));
+  if(state.pending)lines.push(()=>t('pickBelow'));
   state.best=Math.max(state.best,r.n);
   if(!r.alive.s.length&&!r.alive.k.length){r.over=true;state.runs.push({n:r.n,end:Date.now()})}
-  ui.msg={kind:dies?'bad':'good',title:`Partie ${g.n} : ${g.res}`,lines};
+  ui.msg={kind:dies?'bad':'good',title:()=>t('gameT',g.n,resTxt(g)),lines};
   f.opp='';f.foe=[0,1,2,3].map(()=>({id:'',st:''}));
   commit();
 }
-function pick(id){const p=state.pending;if(!p||!p.opts.includes(id))return;const g=state.run.games.find(x=>x.n===p.n);if(g)g.cap=id;capture(id);state.pending=null;ui.msg={kind:'good',title:`Capture : ${who(id).name}`,lines:['Ce survivant rejoint ton roster.']};commit()}
+function pick(id){const p=state.pending;if(!p||!p.opts.includes(id))return;const g=state.run.games.find(x=>x.n===p.n);if(g)g.cap=id;capture(id);state.pending=null;ui.msg={kind:'good',title:()=>t('capT',nm(id)),lines:[()=>t('capJoin')]};commit()}
 
 function fixSide(){const r=state.run;const has=s=>r.alive[s].length>0;if(!ui.side||!has(ui.side)){ui.side=has('s')?'s':'k';ui.out=ui.side==='s'?'esc':'normal'}if(!r.alive[ui.side].includes(ui.char))ui.char=r.alive[ui.side][0]||''}
-function msgHtml(){const m=ui.msg;if(!m)return'';return `<div class="msg ${m.kind}" role="status"><b>${esc(m.title)}</b>${m.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>`}
-const radio=(name,val,label)=>`<label class="opt"><input type="radio" name="${name}" value="${val}" data-f="out" ${ui.out===val?'checked':''}>${label}</label>`;
+function msgHtml(){const m=ui.msg;if(!m)return'';return `<div class="msg ${m.kind}" role="status"><b>${esc(val(m.title))}</b>${m.lines.map(l=>`<p>${esc(val(l))}</p>`).join('')}</div>`}
+const radio=(name,v)=>`<label class="opt"><input type="radio" name="${name}" value="${v}" data-f="out" ${ui.out===v?'checked':''}>${esc(t('o_'+v))}</label>`;
 
 function renderDraw(){
   const d=state.draw;
-  const col=(side,key,title)=>`<h3>${title}</h3><div class="cards">${d[side].map(id=>`<button class="chip ${side}" data-a="pick${side}" data-id="${esc(id)}" aria-pressed="${d[key]===id}">${face(id)}<span>${esc(who(id).name)}</span></button>`).join('')||'<p class="note">Aucun personnage possédé ici.</p>'}</div>`;
-  return `<h2>Choisis tes starters</h2><p class="note">Garde 1 survivant et 1 tueur. Vérifie d'abord tes personnages possédés plus bas : les modifier refait le tirage.</p>${col('s','ps','Survivants')}${col('k','pk','Tueurs')}<div class="row" style="margin-top:18px"><button class="go" data-a="start" ${d.ps&&d.pk?'':'disabled'}>Commencer le défi</button></div>`;
+  const col=(side,key,title)=>`<h3>${title}</h3><div class="cards">${d[side].map(id=>`<button class="chip ${side}" data-a="pick${side}" data-id="${esc(id)}" aria-pressed="${d[key]===id}">${face(id)}<span>${esc(nm(id))}</span></button>`).join('')||`<p class="note">${t('noneOwned')}</p>`}</div>`;
+  return `<h2>${t('drawT')}</h2><p class="note">${t('drawN')}</p>${col('s','ps',t('surv'))}${col('k','pk',t('kill'))}<div class="row" style="margin-top:18px"><button class="go" data-a="start" ${d.ps&&d.pk?'':'disabled'}>${t('startBtn')}</button></div>`;
 }
 function renderPlay(){
   const r=state.run;
-  if(r.over)return `${msgHtml()}<div class="over"><h2>Défi terminé</h2><div class="big">${r.n}</div><p>parties jouées. Record : ${state.best}.</p><div class="row" style="justify-content:center"><button class="go" data-a="again">Nouveau défi</button>${state.undo.length?'<button data-a="undo">Annuler la dernière partie</button>':''}</div></div>`;
-  if(state.pending)return `${msgHtml()}<h2>Choisis ta capture</h2><p class="note">Un seul survivant parmi ceux-ci rejoint ton roster.</p><div class="cards">${state.pending.opts.map(id=>`<button class="chip s" data-a="cap" data-id="${esc(id)}">${face(id)}<span>${esc(who(id).name)}</span></button>`).join('')}</div><div class="row" style="margin-top:14px"><button data-a="undo">Annuler cette partie</button></div>`;
+  if(r.over)return `${msgHtml()}<div class="over"><h2>${t('overT')}</h2><div class="big">${r.n}</div><p>${t('overP',state.best)}</p><div class="row" style="justify-content:center"><button class="go" data-a="again">${t('again')}</button>${state.undo.length?`<button data-a="undo">${t('undoLast')}</button>`:''}</div></div>`;
+  if(state.pending)return `${msgHtml()}<h2>${t('capChooseT')}</h2><p class="note">${t('capChooseN')}</p><div class="cards">${state.pending.opts.map(id=>`<button class="chip s" data-a="cap" data-id="${esc(id)}">${face(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div><div class="row" style="margin-top:14px"><button data-a="undo">${t('undoThis')}</button></div>`;
   fixSide();
-  const sOk=r.alive.s.length>0,kOk=r.alive.k.length>0,forced=!sOk?'Tu n’as plus de survivant : tu dois jouer Tueur jusqu’à en capturer un.':!kOk?'Tu n’as plus de tueur : tu dois jouer Survivant jusqu’à en capturer un.':'';
-  let h=`${msgHtml()}<h2>Partie ${r.n+1}</h2><div class="row seg"><button data-a="side" data-v="s" aria-pressed="${ui.side==='s'}" ${sOk?'':'disabled'}>Survivant</button><button data-a="side" data-v="k" aria-pressed="${ui.side==='k'}" ${kOk?'':'disabled'}>Tueur</button></div>${forced?`<p class="note" style="color:#ff8a8f">${forced}</p>`:''}
-  <label class="f" for="char">Personnage joué</label><select id="char" data-f="char">${[...r.alive[ui.side]].sort((a,b)=>sortKey(who(a).name).localeCompare(sortKey(who(b).name),'fr',{sensitivity:'base'})).map(id=>`<option value="${esc(id)}" ${ui.char===id?'selected':''}>${esc(who(id).name)}</option>`).join('')}</select>`;
+  const sOk=r.alive.s.length>0,kOk=r.alive.k.length>0,forced=!sOk?t('forcedS'):!kOk?t('forcedK'):'';
+  let h=`${msgHtml()}<h2>${t('gameN',r.n+1)}</h2><div class="row seg"><button data-a="side" data-v="s" aria-pressed="${ui.side==='s'}" ${sOk?'':'disabled'}>${t('s1')}</button><button data-a="side" data-v="k" aria-pressed="${ui.side==='k'}" ${kOk?'':'disabled'}>${t('k1')}</button></div>${forced?`<p class="note" style="color:#ff8a8f">${forced}</p>`:''}
+  <label class="f" for="char">${t('charPlayed')}</label><select id="char" data-f="char">${[...r.alive[ui.side]].sort((a,b)=>cmp(nm(a),nm(b))).map(id=>`<option value="${esc(id)}" ${ui.char===id?'selected':''}>${esc(nm(id))}</option>`).join('')}</select>`;
   if(ui.side==='s'){
     const ks=chars('k');
-    h+=`<label class="f">Résultat</label><div class="opts">${radio('o','esc','Évasion par la porte')}${radio('o','hatch','Évasion par la trappe')}${radio('o','kq','Le tueur a quitté la partie')}${radio('o','dead','Mort (sacrifié ou tué)')}${radio('o','dc','J’ai quitté volontairement')}</div>
-    <label class="f" for="opp">Tueur affronté</label><select id="opp" data-f="opp"><option value="">Choisir…</option>${ks.map(c=>`<option value="${esc(c.id)}" ${ui.opp===c.id?'selected':''}>${esc(c.name)}${!owned(c.id)?' (non possédé)':r.captured.includes(c.id)?' (déjà capturé)':''}</option>`).join('')}</select>`;
+    h+=`<label class="f">${t('result')}</label><div class="opts">${radio('o','esc')}${radio('o','hatch')}${radio('o','kq')}${radio('o','dead')}${radio('o','dc')}</div>
+    <label class="f" for="opp">${t('faced')}</label><select id="opp" data-f="opp"><option value="">${t('choose')}</option>${ks.map(c=>`<option value="${esc(c.id)}" ${ui.opp===c.id?'selected':''}>${esc(c.name)}${!owned(c.id)?t('tagNotOwned'):r.captured.includes(c.id)?t('tagAlready'):''}</option>`).join('')}</select>`;
     const win=['esc','hatch','kq'].includes(ui.out);
-    const v=!win?['bad','Ton survivant mourra.']:!ui.opp?['','Choisis le tueur pour voir la capture.']:capturable(ui.opp)?['','Ton survivant vit et tu captures '+who(ui.opp).name+'.']:['','Ton survivant vit. '+why(ui.opp)];
+    const v=!win?['bad',t('vDie')]:!ui.opp?['',t('vPickK')]:capturable(ui.opp)?['',t('vLiveCap',nm(ui.opp))]:['',t('vLive')+' '+t(whyCode(ui.opp).c,nm(ui.opp))];
     h+=`<div class="verdict ${v[0]}">${esc(v[1])}</div>`;
   }else{
     const ss=chars('s');
-    h+=`<label class="f">Résultat</label><div class="opts">${radio('o','normal','Partie jouée')}${radio('o','dc','J’ai quitté volontairement')}</div>`;
+    h+=`<label class="f">${t('result')}</label><div class="opts">${radio('o','normal')}${radio('o','dc')}</div>`;
     if(ui.out==='normal'){
-      const t=tally(),k=t.k,win=t.win,el=[...new Set(t.ids)].filter(capturable);
-      const stb=(i,v,l)=>`<button data-a="st" data-i="${i}" data-v="${v}" aria-pressed="${ui.foe[i].st===v}">${l}</button>`;
-      h+=`<label class="f">Les 4 survivants (un bot compte comme le survivant qu’il remplace)</label><div class="foes">${ui.foe.map((x,i)=>`<div class="foe ${x.st}"><select data-f="foe" data-i="${i}" aria-label="Survivant ${i+1}"><option value="">Survivant ${i+1}${x.st&&x.st!=='kill'?' (facultatif)':''}</option>${ss.map(c=>`<option value="${esc(c.id)}" ${x.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="row seg">${stb(i,'kill','Tué')}${stb(i,'door','Porte')}${stb(i,'hatch','Trappe')}</div></div>`).join('')}</div>`;
-      const v=!t.set?['','Indique le sort de chaque survivant : tué, sorti par la porte ou par la trappe.']:!win?['bad',`${t.label} : défaite, ton tueur mourra.${k===3&&t.d?' Une sortie par la porte compte comme une défaite.':''}`]:!el.length?['',`${t.label} : victoire, ton tueur survit. ${t.missing?'Choisis les survivants tués pour la capture.':'Aucun survivant tué n’est capturable.'}`]:['',`${t.label} : victoire, ton tueur survit. Capture à ${k===4?'100':'75'} % parmi : ${el.map(id=>who(id).name).join(', ')}.`];
+      const tl=tally(),k=tl.k,win=tl.win,el=[...new Set(tl.ids)].filter(capturable);
+      const stb=(i,v)=>`<button data-a="st" data-i="${i}" data-v="${v}" aria-pressed="${ui.foe[i].st===v}">${t('st_'+v)}</button>`;
+      h+=`<label class="f">${t('foes')}</label><div class="foes">${ui.foe.map((x,i)=>`<div class="foe ${x.st}"><select data-f="foe" data-i="${i}" aria-label="${t('survN',i+1)}"><option value="">${t('survN',i+1)}${x.st&&x.st!=='kill'?t('optional'):''}</option>${ss.map(c=>`<option value="${esc(c.id)}" ${x.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="row seg">${stb(i,'kill')}${stb(i,'door')}${stb(i,'hatch')}</div></div>`).join('')}</div>`;
+      const v=!tl.set?['',t('vSet')]:!win?['bad',t('vLose',tl.label,k===3&&tl.d)]:!el.length?['',t('vWin',tl.label)+' '+(tl.missing?t('vPickKilled'):t('noneCap'))]:['',t('vWin',tl.label)+' '+t('vCap',k===4?100:75,el.map(nm).join(', '))];
       h+=`<div class="verdict ${v[0]}">${esc(v[1])}</div>`;
-    }else h+=`<div class="verdict ${ui.out==='dc'?'bad':''}">${ui.out==='dc'?'Ton tueur mourra.':'La partie sera annulée.'}</div>`;
+    }else h+=`<div class="verdict bad">${t('vKdc')}</div>`;
   }
-  h+=`<div class="row" style="margin-top:18px"><button class="go" data-a="play">Valider la partie</button>${state.undo.length?'<button data-a="undo">Annuler la dernière partie</button>':''}</div>`;
+  h+=`<div class="row" style="margin-top:18px"><button class="go" data-a="play">${t('validate')}</button>${state.undo.length?`<button data-a="undo">${t('undoLast')}</button>`:''}</div>`;
   return h;
 }
 function renderRoster(){
   const r=state.run;
-  if(!r)return `<h2>Ton roster</h2><p class="note">Il se remplira avec tes deux starters, puis avec chaque capture.</p>`;
+  if(!r)return `<h2>${t('rosterT')}</h2><p class="note">${t('rosterEmpty')}</p>`;
   const left=side=>chars(side).filter(c=>owned(c.id)&&!r.captured.includes(c.id));
-  const blk=(side,t)=>`<div class="side"><h3>${t} vivants : <span>${r.alive[side].length}</span></h3><div class="cards">${r.alive[side].map(id=>chip(id)).join('')||'<p class="note">Aucun.</p>'}</div></div>`;
-  return `<h2>Ton roster</h2>${blk('s','Survivants')}${blk('k','Tueurs')}
-  <div class="side"><h3>Cimetière : <span>${r.dead.length}</span></h3><div class="cards">${r.dead.map(id=>chip(id,'dead')).join('')||'<p class="note">Personne pour l’instant.</p>'}</div></div>
-  <details><summary>Encore capturables : ${left('s').length} survivants, ${left('k').length} tueurs</summary><div class="cards">${[...left('s'),...left('k')].map(c=>chip(c.id)).join('')}</div></details>
-  <div class="row" style="margin-top:14px"><button data-a="reset">${ui.arm?'Confirmer l’abandon du défi':'Abandonner ce défi'}</button></div>`;
+  const byName=ids=>[...ids].sort((a,b)=>cmp(nm(a),nm(b)));
+  const blk=(side,title)=>`<div class="side"><h3>${title} : <span>${r.alive[side].length}</span></h3><div class="cards">${byName(r.alive[side]).map(id=>chip(id)).join('')||`<p class="note">${t('none')}</p>`}</div></div>`;
+  return `<h2>${t('rosterT')}</h2>${blk('s',t('aliveS'))}${blk('k',t('aliveK'))}
+  <div class="side"><h3>${t('grave')} : <span>${r.dead.length}</span></h3><div class="cards">${r.dead.map(id=>chip(id,'dead')).join('')||`<p class="note">${t('nobody')}</p>`}</div></div>
+  <details><summary>${t('left',left('s').length,left('k').length)}</summary><div class="cards">${[...left('s'),...left('k')].map(c=>chip(c.id)).join('')}</div></details>
+  <div class="row" style="margin-top:14px"><button data-a="reset">${ui.arm?t('quitC'):t('quit')}</button></div>`.replace(/ : <span>/g,L==='en'?': <span>':' : <span>');
 }
 function renderLog(){
-  const r=state.run;if(!r||!r.games.length)return '<li><span></span><span class="note">Aucune partie jouée pour l’instant.</span></li>';
-  return [...r.games].reverse().map(g=>`<li><span class="n">${g.n}</span><span><b>${esc(who(g.char).name)}</b> · ${esc(g.res)}${g.died?'<span class="tag die">mort</span>':''}${g.cap?`<span class="tag cap">capture : ${esc(who(g.cap).name)}</span>`:''}<br><span class="note">${g.side==='s'?(g.opp?'Contre '+esc(who(g.opp).name):'Survivant'):(g.killed&&g.killed.length?'Tués : '+g.killed.map(id=>esc(who(id).name)).join(', '):'Tueur')}${g.note?' · '+esc(g.note):''}</span></span></li>`).join('');
+  const r=state.run;if(!r||!r.games.length)return `<li><span></span><span class="note">${t('logEmpty')}</span></li>`;
+  return [...r.games].reverse().map(g=>{const note=noteTxt(g);return `<li><span class="n">${g.n}</span><span><b>${esc(nm(g.char))}</b> · ${esc(resTxt(g))}${g.died?`<span class="tag die">${t('tagDead')}</span>`:''}${g.cap?`<span class="tag cap">${esc(t('tagCap',nm(g.cap)))}</span>`:''}<br><span class="note">${g.side==='s'?(g.opp?esc(t('vs',nm(g.opp))):t('s1')):(g.killed&&g.killed.length?t('killedL')+g.killed.map(id=>esc(nm(id))).join(', '):t('k1'))}${note?' · '+esc(note):''}</span></span></li>`}).join('');
 }
 function renderOwned(){
   const list=chars(ui.tab),n=list.filter(c=>owned(c.id)).length;
-  return `<div class="row seg" style="margin:10px 0"><button data-a="tab" data-v="s" aria-pressed="${ui.tab==='s'}">Survivants</button><button data-a="tab" data-v="k" aria-pressed="${ui.tab==='k'}">Tueurs</button><span class="note">${n} / ${list.length} possédés</span></div>
+  return `<div class="row seg" style="margin:10px 0"><button data-a="tab" data-v="s" aria-pressed="${ui.tab==='s'}">${t('surv')}</button><button data-a="tab" data-v="k" aria-pressed="${ui.tab==='k'}">${t('kill')}</button><span class="note">${t('ownedN',n,list.length)}</span></div>
   <div class="cards" style="max-height:360px;overflow:auto;padding:2px">${list.map(c=>`<button class="chip ${c.side} ${owned(c.id)?'':'off'}" data-a="own" data-id="${esc(c.id)}" aria-pressed="${owned(c.id)}">${face(c.id)}<span>${esc(c.name)}</span></button>`).join('')}</div>
-  <div class="row" style="margin-top:10px"><button data-a="all" data-v="1">Tout cocher</button><button data-a="all" data-v="0">Tout décocher</button></div>
-  <label class="f" for="newName">Ajouter un personnage manquant (nouveau chapitre)</label><div class="row"><input type="text" id="newName" placeholder="Nom du personnage" style="flex:1 1 180px"><select id="newSide" style="width:auto"><option value="s">Survivant</option><option value="k">Tueur</option></select><button data-a="add">Ajouter</button></div>`;
+  <div class="row" style="margin-top:10px"><button data-a="all" data-v="1">${t('all')}</button><button data-a="all" data-v="0">${t('noneBtn')}</button></div>
+  <label class="f" for="newName">${t('addL')}</label><div class="row"><input type="text" id="newName" placeholder="${t('addPh')}" style="flex:1 1 180px"><select id="newSide" style="width:auto"><option value="s">${t('s1')}</option><option value="k">${t('k1')}</option></select><button data-a="add">${t('add')}</button></div>`;
 }
 function render(){
   reindex();
   const r=state.run;
   $('count').textContent=r?r.n:0;$('best').textContent=state.best;
-  $('lead').textContent=!r?'Tire tes starters et commence le défi.':r.over?'Plus aucun personnage jouable : le défi est terminé.':`${r.alive.s.length+r.alive.k.length} personnages encore en vie, ${r.dead.length} au cimetière.`;
+  $('lead').textContent=!r?t('leadNone'):r.over?t('leadOver'):t('leadRun',r.alive.s.length+r.alive.k.length,r.dead.length);
   $('play').innerHTML=r?renderPlay():renderDraw();
   $('roster').innerHTML=renderRoster();
   $('log').innerHTML=renderLog();
@@ -366,10 +469,23 @@ function render(){
 }
 function commit(){state.t=Date.now();save();render()}
 
+let storageOk=true;
+const setSync=()=>{$('sync').textContent=storageOk?t('saved'):t('noSave')};
+function setLang(l){
+  L=l==='en'?'en':'fr';
+  document.documentElement.lang=L;
+  try{localStorage.setItem(LK,L)}catch(e){}
+  document.querySelector('meta[name=description]').content=t('desc');
+  for(const b of document.querySelectorAll('[data-a=lang]'))b.setAttribute('aria-pressed',b.dataset.v===L);
+  $('iomsg').textContent='';
+  setSync();render();
+}
+
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.id;
   if(a!=='reset')ui.arm=false;
-  if(a==='picks'){state.draw.ps=id;commit()}
+  if(a==='lang')setLang(v);
+  else if(a==='picks'){state.draw.ps=id;commit()}
   else if(a==='pickk'){state.draw.pk=id;commit()}
   else if(a==='start')startRun();
   else if(a==='side'){ui.side=v;ui.out=v==='s'?'esc':'normal';ui.char='';ui.msg=null;render()}
@@ -385,17 +501,15 @@ document.addEventListener('click',e=>{
   else if(a==='add'){const n=$('newName').value.trim(),side=$('newSide').value;if(!n)return;const cid=side+':x-'+slug(n);if(!slug(n)||chars(side).some(c=>c.id===cid||c.name.toLowerCase()===n.toLowerCase()))return;state.custom.push({id:cid,name:n.slice(0,40),side});commit()}
 });
 document.addEventListener('change',e=>{
-  const t=e.target,f=t.dataset.f;if(!f)return;
-  if(f==='out')ui.out=t.value;else if(f==='char')ui.char=t.value;else if(f==='opp')ui.opp=t.value;
-  else if(f==='foe')ui.foe[+t.dataset.i].id=t.value;
+  const el=e.target,f=el.dataset.f;if(!f)return;
+  if(f==='out')ui.out=el.value;else if(f==='char')ui.char=el.value;else if(f==='opp')ui.opp=el.value;
+  else if(f==='foe')ui.foe[+el.dataset.i].id=el.value;
   render();
 });
 
-let storageOk=true;
-const setSync=t=>{$('sync').textContent=t};
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify(state));if(!storageOk){storageOk=true;setSync('Sauvegardé dans ce navigateur.')}}
-  catch(e){storageOk=false;setSync('Sauvegarde impossible dans ce navigateur (navigation privée ?). Exporte ta sauvegarde pour ne rien perdre.')}
+  try{localStorage.setItem(LS,JSON.stringify(state));if(!storageOk){storageOk=true;setSync()}}
+  catch(e){storageOk=false;setSync()}
 }
 function valid(d){return d&&typeof d==='object'&&d.v===1&&d.owned&&typeof d.owned==='object'&&Array.isArray(d.custom)&&Array.isArray(d.runs)&&(d.run===null||(d.run&&d.run.alive&&Array.isArray(d.run.alive.s)&&Array.isArray(d.run.alive.k)&&Array.isArray(d.run.games)))}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -403,25 +517,32 @@ $('exp').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(state)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`nuzlocke-dbd-${today()}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  $('iomsg').textContent='Sauvegarde exportée. Garde ce fichier en lieu sûr.';
+  $('iomsg').textContent=t('exported');
 });
 $('imp').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const rd=new FileReader();
   rd.onload=()=>{
     let d=null;try{d=JSON.parse(rd.result)}catch(x){}
-    if(!valid(d)){$('iomsg').textContent='Ce fichier n’est pas une sauvegarde Nuzlocke DBD valide.';return}
+    if(!valid(d)){$('iomsg').textContent=t('badFile');return}
     state=Object.assign(fresh(),d);if(!Array.isArray(state.undo))state.undo=[];
     if(!state.run&&!state.draw)newDraw();
-    ui.side=null;ui.char='';ui.msg={kind:'good',title:'Sauvegarde importée',lines:[state.run?`Défi en cours : ${state.run.n} parties.`:'Aucun défi en cours.']};
-    commit();$('iomsg').textContent='Sauvegarde importée.';
+    const n=state.run?state.run.n:null;
+    ui.side=null;ui.char='';ui.msg={kind:'good',title:()=>t('impT'),lines:[()=>n===null?t('impNone'):t('impRun',n)]};
+    commit();$('iomsg').textContent=t('imported');
   };
   rd.readAsText(f);
 });
-try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(valid(l))state=Object.assign(fresh(),l);setSync('Sauvegardé dans ce navigateur.')}
-catch(e){storageOk=false;setSync('Sauvegarde impossible dans ce navigateur (navigation privée ?). Exporte ta sauvegarde pour ne rien perdre.')}
+
+let lang=null;
+try{lang=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(lang!=='fr'&&lang!=='en'){try{lang=localStorage.getItem(LK)}catch(e){}}
+if(lang!=='fr'&&lang!=='en')lang=/^fr\b/i.test(navigator.language||'')?'fr':'en';
+L=lang;
+try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(valid(l))state=Object.assign(fresh(),l)}
+catch(e){storageOk=false}
 if(!state.run&&!state.draw)newDraw();
-render();
+setLang(L);
 
 const IK='nuzlocke-dbd-intro';
 let introBack=null;
